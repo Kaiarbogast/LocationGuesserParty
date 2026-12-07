@@ -11,3 +11,6 @@ data/game.json
 data/host.json
 .DS_Store
 bin/
+test-results/
+playwright-report/
+blob-report/

@@ -78,7 +78,7 @@ function render(data) {
   if (data.phase === 'guess' || data.phase === 'reveal' || data.phase === 'done') {
     if (shown !== token) {
       shown = token;
-      photo.src = `/photo.jpg?round=${data.round}`;
+      photo.src = `/api/photo?round=${data.round}`;
     }
     photo.hidden = false;
   } else {
@@ -134,9 +134,8 @@ function drawQr(url) {
 function ensureMap() {
   if (map) return;
   map = L.map('map', { zoomControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
-    subdomains: 'abcd',
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19
   }).addTo(map);
   map.fitBounds([[41.95, -124.6], [46.3, -116.45]]);

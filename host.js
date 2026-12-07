@@ -6,9 +6,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const DATA = path.join(ROOT, 'data');
+const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 const PUBLIC = path.join(ROOT, 'public');
-const PORT = 8787;
+const PORT = Number(process.env.PORT) || 8787;
+const FIXTURE = process.env.PINFAIL_FIXTURE === '1';
 const SITE = 'https://kaiarbogast.github.io/LocationGuesserParty/';
 const ROUNDS = 5;
 const ROUND_MS = 45000;
@@ -22,9 +23,9 @@ const gamePath = path.join(DATA, 'game.json');
 
 fs.mkdirSync(DATA, { recursive: true });
 
-const oregon = JSON.parse(fs.readFileSync(path.join(DATA, 'oregon.json'), 'utf8')).ring;
+const oregon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'oregon.json'), 'utf8')).ring;
 const apiKey = readEnv('GOOGLE_MAPS_STREET_VIEW_API_KEY');
-if (!apiKey) {
+if (!apiKey && !FIXTURE) {
   console.error('Missing GOOGLE_MAPS_STREET_VIEW_API_KEY in .env');
   process.exit(1);
 }
@@ -106,6 +107,8 @@ server.listen(PORT, '127.0.0.1', () => {
 });
 
 function readEnv(name) {
+  const fromProcess = process.env[name];
+  if (fromProcess && fromProcess.trim()) return fromProcess.trim();
   try {
     const text = fs.readFileSync(path.join(ROOT, '.env'), 'utf8');
     const match = text.match(new RegExp(`^${name}=(.*)$`, 'm'));
@@ -195,7 +198,22 @@ function randomOregon() {
   throw new Error('Could not place a point in Oregon');
 }
 
+const FIXTURE_JPEG = Buffer.from(
+  '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCfAAH/2Q==',
+  'base64'
+);
+
 async function findPanorama() {
+  if (FIXTURE) {
+    return {
+      ok: true,
+      seed: { lat: 45.52, lon: -122.68 },
+      lat: 45.5152,
+      lon: -122.6784,
+      pano: 'fixture',
+      copyright: '© Fixture'
+    };
+  }
   for (let wave = 0; wave < 8; wave += 1) {
     const seeds = Array.from({ length: 5 }, () => randomOregon());
     const found = await Promise.all(seeds.map((seed) => metadata(seed)));
@@ -230,6 +248,7 @@ async function metadata(seed) {
 }
 
 async function downloadPanorama(pano) {
+  if (FIXTURE) return { bytes: FIXTURE_JPEG, type: 'image/jpeg' };
   const url = new URL('https://maps.googleapis.com/maps/api/streetview');
   url.searchParams.set('size', '640x480');
   url.searchParams.set('pano', pano);
@@ -573,6 +592,7 @@ function sendHostPage(res) {
 }
 
 function startTunnel() {
+  if (FIXTURE || process.env.PINFAIL_NO_TUNNEL === '1') return;
   const bin = path.join(ROOT, 'bin', 'cloudflared');
   if (!fs.existsSync(bin)) return;
   const child = spawn(bin, ['tunnel', '--url', `http://127.0.0.1:${PORT}`, '--no-autoupdate'], {

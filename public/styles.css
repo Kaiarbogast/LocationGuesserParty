@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
 h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.04em; margin: 0; }
 button, input { font: inherit; }
