@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pinfall host</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="tv">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Oregon street view</p>
+      <h1>Pinfall</h1>
+    </div>
+    <div class="top-meta">
+      <span id="round">Lobby</span>
+      <strong id="timer"></strong>
+    </div>
+  </header>
+
+  <section id="host-gate" class="panel">
+    <p class="eyebrow">Host</p>
+    <h2>Enter the party password</h2>
+    <form id="host-form">
+      <label>Password
+        <input id="host-password" type="password" autocomplete="off" placeholder="Same password as the phones">
+      </label>
+      <button type="submit">Connect</button>
+      <p id="host-error" class="warn"></p>
+    </form>
+  </section>
+
+  <section id="lobby" class="panel" hidden>
+    <div class="join-grid">
+      <div>
+        <p class="eyebrow">Players open this website</p>
+        <p id="join-url" class="join-url">Connecting the public link…</p>
+        <p class="eyebrow">Each phone types the party password</p>
+      </div>
+      <canvas id="qr" width="168" height="168" aria-label="Website link"></canvas>
+    </div>
+    <ul id="roster" class="roster"></ul>
+    <p id="error" class="warn"></p>
+    <div class="actions">
+      <button id="start" type="button">Start round</button>
+      <button id="wipe" type="button" class="ghost">Wipe</button>
+    </div>
+  </section>
+
+  <section id="stage" class="stage" hidden>
+    <figure>
+      <img id="photo" alt="Street View panorama">
+      <figcaption id="copyright"></figcaption>
+    </figure>
+    <div class="side">
+      <p id="status"></p>
+      <ul id="live" class="roster"></ul>
+      <div id="map"></div>
+      <ol id="results"></ol>
+      <div class="actions">
+        <button id="reveal" type="button">Reveal</button>
+        <button id="next" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="/tv.js"></script>
+</body>
+</html>

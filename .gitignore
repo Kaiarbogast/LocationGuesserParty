@@ -10,3 +10,4 @@ data/pins.json
 data/game.json
 data/host.json
 .DS_Store
+bin/

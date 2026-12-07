@@ -1,0 +1,8 @@
+{
+  "name": "pinfall",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node host.js"
+  }
+}

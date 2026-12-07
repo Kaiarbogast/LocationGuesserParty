@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  --bg: #14120e;
+  --ink: #f4ead8;
+  --muted: #a89880;
+  --line: #3a3228;
+  --red: #ff4b3e;
+  --gold: #e2b15a;
+  --teal: #1fa98a;
+  --card: #211c16;
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.04em; margin: 0; }
+button, input { font: inherit; }
+button {
+  border: 0; border-radius: 999px; background: var(--gold); color: #1a140c;
+  font-weight: 700; padding: 14px 18px; min-height: 52px; cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: 0.4; cursor: default; }
+.eyebrow { margin: 0 0 6px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; }
+.warn { color: #ffb4a8; min-height: 1.2em; }
+.top { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 22px 24px 8px; }
+.top-meta { text-align: right; }
+#timer, #round { display: block; }
+#timer { font-size: 28px; }
+
+.panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; }
+.panel { margin: 12px 24px 24px; padding: 22px; }
+#host-gate { max-width: 520px; }
+#host-gate h2 { margin: 0 0 14px; font-size: 28px; }
+#host-gate form, #host-gate label { display: grid; gap: 8px; }
+#host-gate input { font-size: 16px; min-height: 52px; border-radius: 14px; border: 1px solid var(--line); background: #100e0c; color: var(--ink); padding: 14px; }
+.join-grid { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+.join-url, .password { margin: 0 0 16px; font-size: 28px; line-height: 1.15; word-break: break-all; }
+.password { font-size: 42px; letter-spacing: 0.12em; }
+#qr { background: var(--ink); border-radius: 12px; }
+.roster { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0; }
+.roster li { background: #2b241c; border-radius: 999px; padding: 8px 12px; }
+.actions { display: flex; gap: 10px; }
+.stage { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 16px; padding: 8px 24px 24px; min-height: 0; }
+.stage figure { margin: 0; background: #000; border-radius: 20px; overflow: hidden; }
+#photo { width: 100%; height: min(68vh, 720px); object-fit: contain; background: #000; display: block; }
+figcaption { color: var(--muted); padding: 8px 12px 12px; }
+.side { display: flex; flex-direction: column; gap: 10px; min-height: 520px; }
+#map { flex: 1; min-height: 240px; border-radius: 18px; background: #0d0c0a; }
+#results { margin: 0; padding: 0; list-style: none; }
+#results li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.answer-dot { color: var(--teal); }
+
+.phone #join { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+.card { width: min(420px, 100%); padding: 22px; }
+.card h1 { font-size: 64px; }
+form { display: grid; gap: 12px; margin-top: 16px; }
+label { display: grid; gap: 6px; color: var(--muted); }
+input {
+  font-size: 16px; color: var(--ink); background: #100e0c; border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px; min-height: 52px;
+}
+#game { height: 100dvh; display: flex; flex-direction: column; }
+.slim { padding: 10px 12px; align-items: center; }
+.wait { margin: 0; padding: 28px 16px; font-size: 28px; }
+.phone #photo { height: 32dvh; }
+.phone #map { flex: 1; min-height: 0; border-radius: 0; }
+.phone #results { max-height: 24dvh; overflow: auto; padding: 0 12px; }
+.bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.bar button { width: 100%; }
+.leaflet-container { background: #0d0c0a; font: inherit; }
+.pin { background: transparent; border: 0; }
+.pin span {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid white; color: #1a140c; font-size: 10px; font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .stage, .join-grid { grid-template-columns: 1fr; }
+  .join-url, .password { font-size: 22px; }
+  .panel { margin: 8px; }
+}

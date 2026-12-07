@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pinfall</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="phone">
+  <section id="join">
+    <div class="card">
+      <p class="eyebrow">Oregon street view</p>
+      <h1>Pinfall</h1>
+      <form id="join-form">
+        <label>Name
+          <input id="name" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="6 letters">
+        </label>
+        <label>Password
+          <input id="password" type="password" autocomplete="off" placeholder="Party password">
+        </label>
+        <button type="submit">Join</button>
+        <p id="join-error" class="warn"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="game" hidden>
+    <header class="top slim">
+      <strong>Pinfall</strong>
+      <span id="round"></span>
+      <b id="timer"></b>
+    </header>
+    <p id="wait" class="wait">You're in. Eyes on the TV.</p>
+    <img id="photo" alt="Street View panorama" hidden>
+    <div id="map" hidden></div>
+    <ol id="results" hidden></ol>
+    <div class="bar">
+      <button id="lock" type="button" hidden>Lock in</button>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>
