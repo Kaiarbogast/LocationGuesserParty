@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+node_modules
+data/gate.json
+data/session.json
+data/players.json
+data/pins.json
+data/game.json
+data/host.json
+.DS_Store
